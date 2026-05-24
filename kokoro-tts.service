@@ -1,0 +1,19 @@
+[Unit]
+Description=Kokoro TTS Server (OpenAI-compatible)
+After=network.target
+
+[Service]
+Type=simple
+# ── Change these two lines to match your environment ──────────
+User=YOUR_USERNAME
+WorkingDirectory=/path/to/kokoro-tts-server
+# ──────────────────────────────────────────────────────────────
+Environment="PORT=8880"
+ExecStart=/usr/bin/python3 -m uvicorn server:app --host 0.0.0.0 --port 8880 --workers 1
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

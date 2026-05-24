@@ -1,0 +1,55 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ===== Virtualenvs =====
+.venv/
+venv/
+env/
+ENV/
+
+# ===== PyInstaller build output =====
+build/
+dist/
+*.manifest
+*.spec.bak
+
+# ===== Runtime / generated =====
+*.log
+*.pid
+kokoro-tts.log
+kokoro-tts.pid
+
+# Saved mixed voices live next to the running app
+voices/
+*.pt
+
+# Hugging Face / model caches if anyone runs from this dir
+.cache/
+hf_cache/
+.huggingface/
+
+# ===== Editors / IDEs =====
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ===== OS =====
+$RECYCLE.BIN/
+
+# ===== Misc =====
+.env
+.env.*
+!.env.example
+*.bak
+*.tmp

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kokoro TTS</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">K</div>
+    <div>
+      <h1>Kokoro&nbsp;TTS</h1>
+      <p class="sub">OpenAI-compatible local text-to-speech</p>
+    </div>
+  </div>
+  <div class="status">
+    <span id="status-dot" class="dot"></span>
+    <span id="status-text">checking…</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="generate">Generate Speech</button>
+  <button class="tab" data-tab="mixer">Voice Mixer</button>
+  <button class="tab" data-tab="library">Voice Library</button>
+</nav>
+
+<main>
+  <!-- ================ GENERATE TAB ================ -->
+  <section id="tab-generate" class="panel active">
+    <div class="card">
+      <label class="lbl">Text to speak</label>
+      <textarea id="text-input" rows="6"
+        placeholder="Type or paste text here. Numbers, dates, currency and emoji will be expanded automatically.">Hello! Welcome to Kokoro TTS. Type any text here and I will speak it aloud.</textarea>
+      <div class="hint">
+        <span id="char-count">0</span> characters
+        &nbsp;·&nbsp;
+        <label class="inline">
+          <input type="checkbox" id="preprocess" checked />
+          preprocess (expand numbers, strip emojis)
+        </label>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <label class="lbl">Voice</label>
+        <select id="voice-select"></select>
+        <div class="hint" id="voice-meta">—</div>
+      </div>
+      <div class="card">
+        <label class="lbl">
+          Speed <span class="val" id="speed-val">1.00×</span>
+        </label>
+        <input type="range" id="speed" min="0.5" max="2.0" step="0.05" value="1.0" />
+      </div>
+      <div class="card">
+        <label class="lbl">Format</label>
+        <select id="format">
+          <option value="wav">WAV</option>
+          <option value="mp3">MP3</option>
+          <option value="flac">FLAC</option>
+          <option value="pcm">PCM (raw)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btn-generate" class="primary">
+        <span class="ico">▶</span> Generate
+      </button>
+      <button id="btn-download" class="ghost" disabled>
+        <span class="ico">⤓</span> Download
+      </button>
+      <button id="btn-stop" class="ghost" disabled>Stop</button>
+    </div>
+
+    <div id="result" class="card result hidden">
+      <audio id="audio-player" controls></audio>
+      <div class="hint" id="gen-info"></div>
+    </div>
+
+    <div id="error" class="error hidden"></div>
+  </section>
+
+  <!-- ================ MIXER TAB ================ -->
+  <section id="tab-mixer" class="panel">
+    <div class="card">
+      <h2>Blend voices</h2>
+      <p class="hint">Pick two or more voices and tune their weights. Weights are auto-normalised.</p>
+
+      <div class="mix-name-row">
+        <input type="text" id="mix-name" placeholder="Name (e.g. Sky-Bella blend)" />
+      </div>
+
+      <div id="mix-rows" class="mix-rows"></div>
+
+      <div class="actions inline-actions">
+        <button id="btn-add-voice" class="ghost">+ Add voice</button>
+        <button id="btn-preview-mix" class="primary">Preview</button>
+        <button id="btn-save-mix" class="ok">Save mix</button>
+      </div>
+
+      <div id="mix-error" class="error hidden"></div>
+
+      <div id="mix-result" class="card result hidden" style="margin-top: 1rem;">
+        <audio id="mix-audio" controls></audio>
+        <div class="hint" id="mix-info"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================ LIBRARY TAB ================ -->
+  <section id="tab-library" class="panel">
+    <div class="card">
+      <h2>Built-in voices</h2>
+      <div class="filters">
+        <select id="filter-gender">
+          <option value="">All genders</option>
+          <option value="female">Female</option>
+          <option value="male">Male</option>
+        </select>
+        <select id="filter-lang">
+          <option value="">All languages</option>
+          <option value="en-us">English (US)</option>
+          <option value="en-gb">English (UK)</option>
+        </select>
+        <input type="search" id="filter-search" placeholder="Search…" />
+      </div>
+      <div id="voice-grid" class="voice-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Saved mixed voices</h2>
+      <div id="mixed-list" class="mixed-list">
+        <div class="hint">No mixed voices yet. Create one in the Voice Mixer tab.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>API: <code id="api-base"></code></span>
+  <span>·</span>
+  <a id="docs-link" href="/docs" target="_blank">OpenAPI docs</a>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
